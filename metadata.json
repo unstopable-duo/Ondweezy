@@ -1,0 +1,8 @@
+{
+  "name": "Onndwela flowers",
+  "description": "A romantic glowing night bouquet of light blue tulips, floating ice-blue hearts, and soft starlight sparkles dedicated to Onndwela.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

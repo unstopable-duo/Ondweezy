@@ -1,0 +1,885 @@
+// ==========================================================================
+// Glowing Night Flowers - High Performance Botanical Scene
+// Restored Original Organic Meadow Style + Silky Light-Blue Tulip Blooms
+// Dedicated to: Onndwela
+// With love from: Alister
+// ==========================================================================
+
+// Color Palette Variables
+$dark-bg: #03070e;
+$dark-color: #000;
+
+// Luminous Light-Blue Palette
+$petal-sky-vibrant: #66c2ff;
+$petal-baby-soft: #9edbff;
+
+// Realistic Botanical Greens (Original Meadow Palette)
+$stem-base: #09241b;
+$stem-mid: #124d36;
+$stem-green: #1d8055;
+$stem-vibrant: #2eab74;
+
+$leaf-fresh: #229160;
+$leaf-light: #4dcc93;
+$grass-bright: #1e8f5f;
+
+// Sparkling Fireflies & Starlight
+$firefly-ice: #e0f5ff;
+$firefly-gold: #fff5a5;
+$firefly-warm: #ffe57f;
+$firefly-white: #ffffff;
+
+*,
+*::after,
+*::before {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --dark-color: #{$dark-color};
+}
+
+// Smooth GPU Night Sky Background
+.night {
+  position: fixed;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 68%, #09253d 0%, #041322 46%, #01060c 100%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+// Transparent background so the glowing .night atmosphere shines through cleanly
+.flowers-container {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  background-color: transparent;
+  overflow: hidden;
+  padding: 20px 0 0;
+  z-index: 10;
+}
+
+// Clean stacking without preserve-3d or contain clipping bugs so ALL 7 flowers always render
+.flowers {
+  position: relative;
+  width: 0;
+  height: 0;
+  transform: scale(0.92);
+  transform-origin: bottom center;
+  z-index: 10;
+}
+
+// Hardware-Accelerated Flower Hierarchy — Original Fluid Organic Sway
+.flower {
+  position: absolute;
+  bottom: 10vmin;
+  left: 0;
+  transform-origin: bottom center;
+  z-index: 10;
+  --fl-speed: 0.8s;
+  will-change: transform;
+
+  // Flower 1 — Tall Center Majestic Hero
+  &--1 {
+    z-index: 14;
+    transform: translateX(-50%);
+    animation: moving-flower-1 4.4s ease-in-out infinite;
+
+    .flower__line {
+      height: 66vmin;
+      animation-delay: 0.25s;
+
+      &__leaf {
+        &--1 { top: 26%; animation: blooming-leaf-right var(--fl-speed) 1.5s backwards; }
+        &--2 { top: 48%; animation: blooming-leaf-right var(--fl-speed) 1.3s backwards; }
+        &--3 { top: 22%; animation: blooming-leaf-left var(--fl-speed) 1.15s backwards; }
+        &--4 { top: 44%; animation: blooming-leaf-left var(--fl-speed) 1.0s backwards; }
+        &--5 { top: 68%; animation: blooming-leaf-right var(--fl-speed) 1.7s backwards; }
+        &--6 { top: 64%; animation: blooming-leaf-left var(--fl-speed) 1.85s backwards; }
+      }
+    }
+  }
+
+  // Flower 2 — Right Hero
+  &--2 {
+    left: 2vmin;
+    z-index: 12;
+    transform: translateX(-50%) rotate(19deg);
+    animation: moving-flower-2 4.6s ease-in-out infinite;
+
+    .flower__line {
+      height: 57vmin;
+      animation-delay: 0.45s;
+
+      &__leaf {
+        &--1 { top: 28%; animation: blooming-leaf-right var(--fl-speed) 1.8s backwards; }
+        &--2 { top: 52%; animation: blooming-leaf-right var(--fl-speed) 1.6s backwards; }
+        &--3 { top: 24%; animation: blooming-leaf-left var(--fl-speed) 1.4s backwards; }
+        &--4 { top: 46%; animation: blooming-leaf-left var(--fl-speed) 1.25s backwards; }
+      }
+    }
+  }
+
+  // Flower 3 — Left Hero
+  &--3 {
+    left: -2vmin;
+    z-index: 12;
+    transform: translateX(-50%) rotate(-19deg);
+    animation: moving-flower-3 4.8s ease-in-out infinite;
+
+    .flower__line {
+      height: 55vmin;
+      animation-delay: 0.65s;
+
+      &__leaf {
+        &--1 { top: 28%; animation: blooming-leaf-right var(--fl-speed) 2.0s backwards; }
+        &--2 { top: 50%; animation: blooming-leaf-right var(--fl-speed) 1.8s backwards; }
+        &--3 { top: 22%; animation: blooming-leaf-left var(--fl-speed) 1.6s backwards; }
+        &--4 { top: 46%; animation: blooming-leaf-left var(--fl-speed) 1.45s backwards; }
+      }
+    }
+  }
+
+  // Flower 4 — Far-Right Tall Curved Bloom
+  &--4 {
+    left: 8vmin;
+    z-index: 9;
+    transform: translateX(-50%) rotate(32deg) scale(0.88);
+    animation: moving-flower-4 5.2s ease-in-out infinite;
+
+    .flower__line {
+      height: 53vmin;
+      animation-delay: 0.85s;
+
+      &__leaf {
+        &--1 { top: 30%; animation: blooming-leaf-right var(--fl-speed) 2.2s backwards; }
+        &--2 { top: 54%; animation: blooming-leaf-right var(--fl-speed) 2.0s backwards; }
+        &--3 { top: 26%; animation: blooming-leaf-left var(--fl-speed) 1.8s backwards; }
+        &--4 { top: 48%; animation: blooming-leaf-left var(--fl-speed) 1.7s backwards; }
+      }
+    }
+  }
+
+  // Flower 5 — Far-Left Tall Curved Bloom
+  &--5 {
+    left: -8vmin;
+    z-index: 9;
+    transform: translateX(-50%) rotate(-32deg) scale(0.86);
+    animation: moving-flower-5 5.4s ease-in-out infinite;
+
+    .flower__line {
+      height: 51vmin;
+      animation-delay: 1.0s;
+
+      &__leaf {
+        &--1 { top: 30%; animation: blooming-leaf-right var(--fl-speed) 2.3s backwards; }
+        &--2 { top: 52%; animation: blooming-leaf-right var(--fl-speed) 2.1s backwards; }
+        &--3 { top: 24%; animation: blooming-leaf-left var(--fl-speed) 1.9s backwards; }
+        &--4 { top: 48%; animation: blooming-leaf-left var(--fl-speed) 1.8s backwards; }
+      }
+    }
+  }
+
+  // Flower 6 — Inner-Right Midground Bloom
+  &--6 {
+    left: 5vmin;
+    bottom: 8vmin;
+    z-index: 15;
+    transform: translateX(-50%) rotate(11deg) scale(0.78);
+    animation: moving-flower-6 4.1s ease-in-out infinite;
+
+    .flower__line {
+      height: 44vmin;
+      animation-delay: 1.15s;
+
+      &__leaf {
+        &--1 { top: 36%; animation: blooming-leaf-right var(--fl-speed) 2.4s backwards; }
+        &--3 { top: 32%; animation: blooming-leaf-left var(--fl-speed) 2.2s backwards; }
+        &--4 { top: 58%; animation: blooming-leaf-left var(--fl-speed) 2.0s backwards; }
+      }
+    }
+  }
+
+  // Flower 7 — Inner-Left Midground Bloom
+  &--7 {
+    left: -5vmin;
+    bottom: 8vmin;
+    z-index: 15;
+    transform: translateX(-50%) rotate(-11deg) scale(0.78);
+    animation: moving-flower-7 4.3s ease-in-out infinite;
+
+    .flower__line {
+      height: 42vmin;
+      animation-delay: 1.3s;
+
+      &__leaf {
+        &--1 { top: 38%; animation: blooming-leaf-right var(--fl-speed) 2.5s backwards; }
+        &--3 { top: 34%; animation: blooming-leaf-left var(--fl-speed) 2.3s backwards; }
+        &--4 { top: 60%; animation: blooming-leaf-left var(--fl-speed) 2.1s backwards; }
+      }
+    }
+  }
+
+  // Bloom Head anchored precisely at the tip of .flower__line
+  &__leafs {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 0;
+    height: 0;
+    transform-origin: center center;
+    animation: blooming-flower 1.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    will-change: transform, opacity;
+    z-index: 6;
+
+    &--1 { animation-delay: 0.9s; }
+    &--2 { animation-delay: 1.15s; }
+    &--3 { animation-delay: 1.35s; }
+    &--4 { animation-delay: 1.55s; }
+    &--5 { animation-delay: 1.75s; }
+    &--6 { animation-delay: 1.95s; }
+    &--7 { animation-delay: 2.1s; }
+  }
+
+  // Crisp, organic bezier SVG bloom head positioned seamlessly over the top tip of the stem
+  &__bloom-svg {
+    position: absolute;
+    left: 0;
+    bottom: -2.2vmin;
+    width: 21vmin;
+    height: 20vmin;
+    transform: translateX(-50%);
+    overflow: visible;
+    pointer-events: none;
+    filter: drop-shadow(0 0 12px rgba(125, 211, 252, 0.42));
+  }
+
+  // Realistic Green Botanical Stems (Original look)
+  &__line {
+    position: relative;
+    height: 55vmin;
+    width: 1.5vmin;
+    border-radius: 0.8vmin;
+    background-image:
+      linear-gradient(to left, rgba(0, 0, 0, 0.35), transparent, rgba(255, 255, 255, 0.25)),
+      linear-gradient(to top, transparent 8%, $stem-base, $stem-mid, $stem-green, $stem-vibrant);
+    box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.5), 0 0 6px rgba(34, 145, 96, 0.28);
+    animation: grow-flower-tree 2.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    will-change: height;
+
+    // Realistic Green Stem Leaves (Original organic curved shape)
+    &__leaf {
+      --w: 7vmin;
+      --h: calc(var(--w) + 2vmin);
+      position: absolute;
+      top: 26%;
+      left: 90%;
+      width: var(--w);
+      height: var(--h);
+      border-top-right-radius: var(--h);
+      border-bottom-left-radius: var(--h);
+      background-image: linear-gradient(to top, rgba(13, 56, 38, 0.72), $leaf-fresh, $leaf-light);
+      box-shadow: 0 0 6px rgba(34, 145, 96, 0.22);
+      will-change: transform;
+
+      &--1 { transform: rotate(68deg); }
+      &--2 { top: 48%; transform: rotate(68deg); }
+      &--3, &--4, &--6 {
+        border-top-right-radius: 0;
+        border-bottom-left-radius: 0;
+        border-top-left-radius: var(--h);
+        border-bottom-right-radius: var(--h);
+        left: -460%;
+        top: 22%;
+        transform: rotate(-68deg);
+      }
+      &--4 { top: 46%; }
+      &--5 { top: 68%; transform-origin: left; transform: rotate(68deg) scale(0.76); }
+      &--6 { top: 64%; left: -450%; transform-origin: right; transform: rotate(-68deg) scale(0.76); }
+    }
+  }
+
+  // Lightweight Floating Stardust Fireflies rising softly from each flower
+  &__light {
+    position: absolute;
+    bottom: 8vmin;
+    width: 1vmin;
+    height: 1vmin;
+    background-color: $firefly-ice;
+    border-radius: 50%;
+    box-shadow: 0 0 6px $petal-sky-vibrant, 0 0 12px rgba(158, 219, 255, 0.78);
+    animation: light-ans 4s linear infinite backwards;
+    will-change: transform, opacity;
+    z-index: 8;
+
+    &:nth-child(odd) {
+      background-color: $firefly-white;
+      box-shadow: 0 0 8px $firefly-white, 0 0 14px $petal-baby-soft;
+    }
+    &:nth-child(3n) {
+      background-color: $firefly-gold;
+      box-shadow: 0 0 6px $firefly-warm, 0 0 12px rgba(255, 225, 130, 0.65);
+    }
+
+    &--1 { left: -2.2vmin; animation-delay: 1s; }
+    &--2 { left: 2.6vmin; animation-delay: 0.5s; }
+    &--3 { left: -4.8vmin; animation-delay: 0.3s; }
+  }
+
+  // Realistic Lush Green Meadow Grass (Original)
+  &__grass {
+    --c: #{$grass-bright};
+    --line-w: 1.5vmin;
+    position: absolute;
+    bottom: 12vmin;
+    left: -7vmin;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    z-index: 20;
+    transform-origin: bottom center;
+    transform: rotate(-48deg);
+    will-change: transform;
+
+    &--1 { animation: moving-grass 2.4s ease-in-out infinite; }
+
+    &--2 {
+      left: 2vmin;
+      bottom: 10vmin;
+      transform: scale(0.54) rotate(72deg) scaleX(-1);
+      opacity: 0.85;
+      z-index: 3;
+      animation: moving-grass--2 2.1s ease-in-out infinite;
+    }
+
+    &--top {
+      width: 7vmin;
+      height: 10vmin;
+      border-top-right-radius: 100%;
+      border-right: var(--line-w) solid var(--c);
+      transform-origin: bottom center;
+      transform: rotate(-2deg);
+      box-shadow: 0 0 5px rgba(30, 143, 95, 0.25);
+    }
+
+    &--bottom {
+      margin-top: -2px;
+      width: var(--line-w);
+      height: 25vmin;
+      background-image: linear-gradient(to top, transparent, var(--c));
+    }
+
+    &__leaf {
+      --size: 10vmin;
+      position: absolute;
+      width: calc(var(--size) * 2.1);
+      height: var(--size);
+      border-top-left-radius: var(--size);
+      border-top-right-radius: var(--size);
+      background-image: linear-gradient(to top, transparent, transparent 30%, var(--c));
+      z-index: 100;
+      will-change: transform;
+
+      &--1 { top: -6%; left: 30%; --size: 6vmin; transform: rotate(-20deg); animation: growing-grass-ans--1 1.6s 2.2s backwards; }
+      &--2 { top: -5%; left: -110%; --size: 6vmin; transform: rotate(10deg); animation: growing-grass-ans--2 1.6s 2.0s linear backwards; }
+      &--3 { top: 5%; left: 60%; --size: 8vmin; transform: rotate(-18deg); animation: growing-grass-ans--3 1.6s 1.8s linear backwards; }
+      &--4 { top: 6%; left: -135%; --size: 8vmin; transform: rotate(2deg); animation: growing-grass-ans--4 1.6s 1.6s linear backwards; }
+      &--5 { top: 20%; left: 60%; --size: 10vmin; transform: rotate(-24deg); animation: growing-grass-ans--5 1.6s 1.4s linear backwards; }
+      &--6 { top: 22%; left: -180%; --size: 10vmin; transform: rotate(10deg); animation: growing-grass-ans--6 1.6s 1.2s linear backwards; }
+      &--7 { top: 39%; left: 70%; --size: 10vmin; transform: rotate(-10deg); animation: growing-grass-ans--7 1.6s 1.0s linear backwards; }
+      &--8 { top: 40%; left: -215%; --size: 11vmin; transform: rotate(10deg); animation: growing-grass-ans--8 1.6s 0.9s linear backwards; }
+    }
+
+    &__overlay {
+      position: absolute;
+      top: -10%;
+      right: 0%;
+      width: 100%;
+      height: 100%;
+      background: none;
+      z-index: 100;
+      pointer-events: none;
+    }
+  }
+
+  // Realistic Green Botanical Stalk (Original)
+  &__g-long {
+    --w: 2vmin;
+    --h: 6vmin;
+    --c: #{$stem-green};
+    position: absolute;
+    bottom: 10vmin;
+    left: -3vmin;
+    transform-origin: bottom center;
+    transform: rotate(-30deg);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    animation: flower-g-long-ans 3.4s ease-in-out infinite;
+    z-index: 5;
+
+    &__top {
+      top: calc(var(--h) * -1);
+      width: calc(var(--w) + 1vmin);
+      height: var(--h);
+      border-top-right-radius: 100%;
+      border-right: 0.7vmin solid var(--c);
+      transform: translate(-0.7vmin, 1vmin);
+    }
+
+    &__bottom {
+      width: var(--w);
+      height: 50vmin;
+      transform-origin: bottom center;
+      background-image: linear-gradient(to top, transparent 30%, var(--c));
+      box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.5);
+      clip-path: polygon(35% 0, 65% 1%, 100% 100%, 0% 100%);
+    }
+  }
+
+  // Realistic Botanical Arches (Original)
+  &__g-right {
+    position: absolute;
+    bottom: 6vmin;
+    left: -2vmin;
+    transform-origin: bottom left;
+    transform: rotate(20deg);
+    z-index: 4;
+
+    .leaf {
+      width: 30vmin;
+      height: 50vmin;
+      border-top-left-radius: 100%;
+      border-left: 2vmin solid #146141;
+      background-image: none;
+      -webkit-mask-image: linear-gradient(to top, transparent 30%, #146141 60%);
+      mask-image: linear-gradient(to top, transparent 30%, #146141 60%);
+    }
+
+    &--1 { animation: flower-g-right-ans 3s ease-in-out infinite; }
+
+    &--2 {
+      left: 5vmin;
+      transform: scaleX(-1);
+      animation: flower-g-right-ans--2 3.5s ease-in-out infinite;
+
+      .leaf { height: 70vmin; opacity: 0.72; }
+    }
+  }
+
+  // Realistic Botanical Front Shoot with Leaves (Original)
+  &__g-front {
+    position: absolute;
+    bottom: 6vmin;
+    left: 2.5vmin;
+    z-index: 22;
+    transform-origin: bottom center;
+    transform: rotate(-28deg) scale(1.02);
+    animation: flower__g-front-ans 2.8s ease-in-out infinite;
+
+    &__line {
+      width: 0.3vmin;
+      height: 20vmin;
+      background-image: linear-gradient(to top, transparent, #186b48, transparent 100%);
+      position: relative;
+    }
+
+    &__leaf-wrapper {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: bottom left;
+      transform: rotate(10deg);
+
+      &:nth-child(even) {
+        left: 0vmin;
+        transform: scaleX(-1) rotate(5deg);
+        animation: flower__g-front__leaf-left-ans 1s ease-in backwards;
+      }
+      &:nth-child(odd) {
+        animation: flower__g-front__leaf-ans 1s ease-in backwards;
+      }
+
+      &--1 { top: -8vmin; transform: scale(0.7); animation: flower__g-front__leaf-ans 1s 3.6s ease-in backwards !important; }
+      &--2 { top: -8vmin; transform: scaleX(-1) scale(0.7) !important; animation: flower__g-front__leaf-left-ans-2 1s 3.4s ease-in backwards !important; }
+      &--3 { top: -3vmin; animation: flower__g-front__leaf-ans 1s 3.2s ease-in backwards; }
+      &--4 { top: -3vmin; transform: scaleX(-1) scale(0.9) !important; animation: flower__g-front__leaf-left-ans-2 1s 3.0s ease-in backwards !important; }
+      &--5 { top: 2vmin; animation-delay: 2.8s !important; }
+      &--6 { top: 2vmin; animation-delay: 2.6s !important; }
+      &--7 { top: 6.5vmin; animation-delay: 2.4s !important; }
+      &--8 { top: 6.5vmin; animation-delay: 2.2s !important; }
+    }
+
+    &__leaf {
+      width: 10vmin;
+      height: 10vmin;
+      border-radius: 100% 0% 0% 100% / 100% 100% 0% 0%;
+      box-shadow: inset 0 2px 1vmin rgba(60, 200, 140, 0.2);
+      background-image:
+        linear-gradient(to bottom left, transparent, rgba(11, 56, 38, 0.35)),
+        linear-gradient(to bottom right, #1b7851 50%, transparent 50%, transparent);
+      -webkit-mask-image: linear-gradient(to bottom right, #1b7851 50%, transparent 50%, transparent);
+      mask-image: linear-gradient(to bottom right, #1b7851 50%, transparent 50%, transparent);
+    }
+  }
+
+  // Cascading Green Frond (Original)
+  &__g-fr {
+    position: absolute;
+    bottom: -4vmin;
+    left: 0vmin;
+    transform-origin: bottom left;
+    z-index: 8;
+    animation: flower__g-fr-ans 2.6s ease-in-out infinite;
+
+    .leaf {
+      width: 30vmin;
+      height: 50vmin;
+      border-top-left-radius: 100%;
+      border-left: 2vmin solid #115438;
+      -webkit-mask-image: linear-gradient(to top, transparent 25%, #115438 50%);
+      mask-image: linear-gradient(to top, transparent 25%, #115438 50%);
+      position: relative;
+      z-index: 1;
+    }
+
+    &__leaf {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 10vmin;
+      height: 10vmin;
+      border-radius: 100% 0% 0% 100% / 100% 100% 0% 0%;
+      box-shadow: inset 0 2px 1vmin rgba(60, 210, 150, 0.2);
+      background-image:
+        linear-gradient(to bottom left, transparent, rgba(11, 56, 38, 0.32) 98%),
+        linear-gradient(to bottom right, #218c5f 45%, transparent 50%, transparent);
+      -webkit-mask-image: linear-gradient(135deg, #1b7851 40%, transparent 50%, transparent);
+      mask-image: linear-gradient(135deg, #1b7851 40%, transparent 50%, transparent);
+
+      &--1 { left: 20vmin; transform: rotate(45deg); animation: flower__g-fr-leaft-ans-1 0.6s 3.4s linear backwards; }
+      &--2 { left: 12vmin; top: -7vmin; transform: rotate(25deg) scaleX(-1); animation: flower__g-fr-leaft-ans-6 0.6s 3.2s linear backwards; }
+      &--3 { left: 15vmin; top: 6vmin; transform: rotate(55deg); animation: flower__g-fr-leaft-ans-5 0.6s 3.0s linear backwards; }
+      &--4 { left: 6vmin; top: -2vmin; transform: rotate(25deg) scaleX(-1); animation: flower__g-fr-leaft-ans-6 0.6s 2.8s linear backwards; }
+      &--5 { left: 10vmin; top: 14vmin; transform: rotate(55deg); animation: flower__g-fr-leaft-ans-5 0.6s 2.6s linear backwards; }
+      &--6 { left: 0vmin; top: 6vmin; transform: rotate(25deg) scaleX(-1); animation: flower__g-fr-leaft-ans-6 0.6s 2.4s linear backwards; }
+      &--7 { left: 5vmin; top: 22vmin; transform: rotate(45deg); animation: flower__g-fr-leaft-ans-7 0.6s 2.2s linear backwards; }
+      &--8 { left: -4vmin; top: 15vmin; transform: rotate(15deg) scaleX(-1); animation: flower__g-fr-leaft-ans-8 0.6s 2.0s linear backwards; }
+    }
+  }
+}
+
+// Long Swaying Green Meadow Grass Blades (Original)
+.long-g {
+  position: absolute;
+  bottom: 25vmin;
+  left: -42vmin;
+  transform-origin: bottom left;
+  z-index: 3;
+
+  &--1 {
+    bottom: 0vmin;
+    transform: scale(0.8) rotate(-5deg);
+    .leaf {
+      -webkit-mask-image: linear-gradient(to top, transparent 40%, #146141 80%) !important;
+      mask-image: linear-gradient(to top, transparent 40%, #146141 80%) !important;
+      &--1 { --w: 5vmin; --h: 60vmin; left: -2vmin; transform: rotate(3deg) scaleX(-1); }
+    }
+  }
+
+  &--2, &--3 {
+    bottom: -3vmin;
+    left: -35vmin;
+    transform-origin: center;
+    transform: scale(0.62);
+    .leaf {
+      -webkit-mask-image: linear-gradient(to top, transparent 50%, #12593b 80%) !important;
+      mask-image: linear-gradient(to top, transparent 50%, #12593b 80%) !important;
+      &--1 { left: -1vmin; transform: scaleX(-1); }
+    }
+  }
+
+  &--3 {
+    left: -17vmin;
+    bottom: 0vmin;
+    .leaf {
+      -webkit-mask-image: linear-gradient(to top, transparent 40%, #104d34 80%) !important;
+      mask-image: linear-gradient(to top, transparent 40%, #104d34 80%) !important;
+    }
+  }
+
+  &--4 {
+    left: 25vmin;
+    bottom: -3vmin;
+    transform-origin: center;
+    transform: scale(0.62);
+    .leaf {
+      -webkit-mask-image: linear-gradient(to top, transparent 50%, #104d34 80%) !important;
+      mask-image: linear-gradient(to top, transparent 50%, #104d34 80%) !important;
+    }
+  }
+
+  &--5 { left: 42vmin; bottom: 0vmin; transform: scale(0.8) rotate(2deg); }
+  &--6 { left: 0vmin; bottom: -20vmin; z-index: 18; transform: scale(0.8) rotate(2deg); }
+  &--7 { left: 35vmin; bottom: 20vmin; z-index: 1; transform: scale(0.6) rotate(2deg); opacity: 0.7; }
+
+  .leaf {
+    --w: 15vmin;
+    --h: 40vmin;
+    --c: #17704b;
+    position: absolute;
+    bottom: 0;
+    width: var(--w);
+    height: var(--h);
+    border-top-left-radius: 100%;
+    border-left: 2vmin solid var(--c);
+    -webkit-mask-image: linear-gradient(to top, transparent 20%, var(--dark-color));
+    mask-image: linear-gradient(to top, transparent 20%, var(--dark-color));
+    transform-origin: bottom center;
+
+    &--0 { left: 2vmin; animation: leaf-ans-1 4s ease-in-out infinite; }
+    &--1 { --w: 5vmin; --h: 60vmin; animation: leaf-ans-1 4.4s ease-in-out infinite; }
+    &--2 { --w: 10vmin; --h: 40vmin; left: -0.5vmin; bottom: 5vmin; transform-origin: bottom left; transform: scaleX(-1); animation: leaf-ans-2 3.4s ease-in-out infinite; }
+    &--3 { --w: 5vmin; --h: 30vmin; left: -1vmin; bottom: 3.2vmin; transform-origin: bottom left; transform: rotate(-10deg) scaleX(-1); animation: leaf-ans-3 3.2s ease-in-out infinite; }
+  }
+}
+
+// Keyframe Animations
+@keyframes leaf-ans-1 {
+  0%, 100% { transform: rotate(-5deg) scale(1); }
+  50% { transform: rotate(5deg) scale(1.04); }
+}
+
+@keyframes leaf-ans-2 {
+  0%, 100% { transform: scaleX(-1) rotate(5deg); }
+  50% { transform: scaleX(-1) rotate(0deg) scale(1.04); }
+}
+
+@keyframes leaf-ans-3 {
+  0%, 100% { transform: rotate(-10deg) scaleX(-1); }
+  50% { transform: rotate(-18deg) scaleX(-1); }
+}
+
+.grow-ans {
+  animation: grow-ans 1.8s var(--d) backwards;
+  will-change: transform, opacity;
+}
+
+@keyframes grow-ans {
+  0% { transform: scale(0); opacity: 0; }
+}
+
+@keyframes light-ans {
+  0% { opacity: 0; transform: translateY(0vmin); }
+  25% { opacity: 1; transform: translateY(-5vmin) translateX(-2vmin); }
+  50% { opacity: 1; transform: translateY(-15vmin) translateX(2vmin); }
+  75% { transform: translateY(-20vmin) translateX(-2vmin); }
+  100% { transform: translateY(-30vmin); opacity: 0; }
+}
+
+@keyframes moving-flower-1 {
+  0%, 100% { transform: translateX(-50%) rotate(2deg); }
+  50% { transform: translateX(-50%) rotate(-2deg); }
+}
+
+@keyframes moving-flower-2 {
+  0%, 100% { transform: translateX(-50%) rotate(20deg); }
+  50% { transform: translateX(-50%) rotate(16deg); }
+}
+
+@keyframes moving-flower-3 {
+  0%, 100% { transform: translateX(-50%) rotate(-19deg); }
+  50% { transform: translateX(-50%) rotate(-22deg); }
+}
+
+@keyframes moving-flower-4 {
+  0%, 100% { transform: translateX(-50%) rotate(32deg) scale(0.88); }
+  50% { transform: translateX(-50%) rotate(28deg) scale(0.88); }
+}
+
+@keyframes moving-flower-5 {
+  0%, 100% { transform: translateX(-50%) rotate(-32deg) scale(0.86); }
+  50% { transform: translateX(-50%) rotate(-36deg) scale(0.86); }
+}
+
+@keyframes moving-flower-6 {
+  0%, 100% { transform: translateX(-50%) rotate(11deg) scale(0.78); }
+  50% { transform: translateX(-50%) rotate(8deg) scale(0.78); }
+}
+
+@keyframes moving-flower-7 {
+  0%, 100% { transform: translateX(-50%) rotate(-11deg) scale(0.78); }
+  50% { transform: translateX(-50%) rotate(-14deg) scale(0.78); }
+}
+
+@keyframes blooming-leaf-right {
+  0% { transform-origin: left; transform: rotate(68deg) scale(0); }
+}
+
+@keyframes blooming-leaf-left {
+  0% { transform-origin: right; transform: rotate(-68deg) scale(0); }
+}
+
+@keyframes grow-flower-tree {
+  0% { height: 0; border-radius: 1vmin; }
+}
+
+@keyframes blooming-flower {
+  0% { opacity: 0; transform: scale(0.08); }
+  70% { opacity: 1; transform: scale(1.04); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes moving-grass {
+  0%, 100% { transform: rotate(-48deg); }
+  50% { transform: rotate(-51deg); }
+}
+
+@keyframes moving-grass--2 {
+  0%, 100% { transform: scale(0.54) rotate(72deg) scaleX(-1); }
+  50% { transform: scale(0.54) rotate(76deg) scaleX(-1); }
+}
+
+.growing-grass {
+  animation: growing-grass-ans 1.2s 1.6s backwards;
+}
+
+@keyframes growing-grass-ans {
+  0% { transform: scale(0); }
+}
+
+@keyframes growing-grass-ans--1 { 0% { transform-origin: bottom left; transform: rotate(-20deg) scale(0); } }
+@keyframes growing-grass-ans--2 { 0% { transform-origin: bottom right; transform: rotate(10deg) scale(0); } }
+@keyframes growing-grass-ans--3 { 0% { transform-origin: bottom left; transform: rotate(-18deg) scale(0); } }
+@keyframes growing-grass-ans--4 { 0% { transform-origin: bottom right; transform: rotate(2deg) scale(0); } }
+@keyframes growing-grass-ans--5 { 0% { transform-origin: bottom left; transform: rotate(-24deg) scale(0); } }
+@keyframes growing-grass-ans--6 { 0% { transform-origin: bottom right; transform: rotate(10deg) scale(0); } }
+@keyframes growing-grass-ans--7 { 0% { transform-origin: bottom left; transform: rotate(-10deg) scale(0); } }
+@keyframes growing-grass-ans--8 { 0% { transform-origin: bottom right; transform: rotate(10deg) scale(0); } }
+
+@keyframes flower-g-long-ans {
+  0%, 100% { transform: rotate(-30deg); }
+  50% { transform: rotate(-33deg); }
+}
+
+@keyframes flower-g-right-ans {
+  0%, 100% { transform: rotate(20deg); }
+  50% { transform: rotate(24deg); }
+}
+
+@keyframes flower-g-right-ans--2 {
+  0%, 100% { transform: scaleX(-1) rotate(0deg); }
+  50% { transform: scaleX(-1) rotate(6deg); }
+}
+
+@keyframes flower__g-front-ans {
+  0%, 100% { transform: rotate(-28deg) scale(1.02); }
+  50% { transform: rotate(-34deg) scale(1.02); }
+}
+
+@keyframes flower__g-front__leaf-ans { 0% { transform: rotate(10deg) scale(0); } }
+@keyframes flower__g-front__leaf-left-ans { 0% { transform: scaleX(-1) rotate(5deg) scale(0); } }
+@keyframes flower__g-front__leaf-left-ans-2 { 0% { transform: scaleX(-1) scale(0); } }
+
+@keyframes flower__g-fr-ans {
+  0%, 100% { transform: rotate(2deg); }
+  50% { transform: rotate(5deg); }
+}
+
+@keyframes flower__g-fr-leaft-ans-1 { 0% { transform-origin: left; transform: rotate(45deg) scale(0); } }
+@keyframes flower__g-fr-leaft-ans-5 { 0% { transform-origin: left; transform: rotate(55deg) scale(0); } }
+@keyframes flower__g-fr-leaft-ans-6 { 0% { transform-origin: right; transform: rotate(25deg) scaleX(-1) scale(0); } }
+@keyframes flower__g-fr-leaft-ans-7 { 0% { transform-origin: left; transform: rotate(45deg) scale(0); } }
+@keyframes flower__g-fr-leaft-ans-8 { 0% { transform-origin: right; transform: rotate(15deg) scaleX(-1) scale(0); } }
+
+// Paused before load
+.not-loaded * {
+  animation-play-state: paused !important;
+}
+
+// ==========================================================================
+// Dedication Name, Birthday Wish & Quiet Signature
+// Positioned low at the meadow base so more of the flowers stay visible
+// ==========================================================================
+.dedication-block {
+  position: fixed;
+  left: 50%;
+  bottom: clamp(8px, 1.8vh, 16px);
+  transform: translateX(-50%);
+  width: min(94vw, 680px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+  z-index: 28;
+  opacity: 0;
+  transition:
+    opacity 1.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1.8s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+    animation: dedication-breathe 5.5s 1.8s ease-in-out infinite alternate;
+  }
+}
+
+.dedication-name {
+  margin: 0;
+  font-family: 'Great Vibes', 'Alex Brush', 'Parisienne', cursive;
+  font-size: clamp(2.85rem, 6.8vw, 4.6rem);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: 0.03em;
+  color: #f0f9ff;
+  text-shadow:
+    0 0 10px rgba(255, 255, 255, 0.92),
+    0 0 24px rgba(125, 211, 252, 0.85),
+    0 0 46px rgba(56, 189, 248, 0.6),
+    0 0 76px rgba(30, 144, 255, 0.38);
+}
+
+.dedication-wish {
+  margin: 4px 0 0;
+  max-width: 52ch;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(0.74rem, 1.15vw, 0.9rem);
+  line-height: 1.38;
+  letter-spacing: 0.02em;
+  text-wrap: balance;
+  color: #e4f4ff;
+  text-shadow:
+    0 0 10px rgba(125, 211, 252, 0.55),
+    0 1px 5px rgba(1, 5, 9, 0.92);
+}
+
+.dedication-subtitle {
+  margin: 5px 0 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 300;
+  font-size: clamp(0.5rem, 0.68vw, 0.6rem);
+  letter-spacing: 0.11em;
+  color: #cfeaff;
+  opacity: 0.78;
+  text-shadow:
+    0 0 8px rgba(186, 230, 253, 0.5),
+    0 1px 4px rgba(1, 5, 9, 0.85);
+}
+
+@keyframes dedication-breathe {
+  0% { transform: translateX(-50%) translateY(0); }
+  100% { transform: translateX(-50%) translateY(-3px); }
+}
