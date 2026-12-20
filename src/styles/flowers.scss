@@ -41,7 +41,7 @@ $firefly-white: #ffffff;
   --dark-color: #{$dark-color};
 }
 
-// Smooth GPU Night Sky Background
+// Smooth GPU Night Sky Background — Dreamy Moonlit Twilight
 .night {
   position: fixed;
   left: 50%;
@@ -49,9 +49,55 @@ $firefly-white: #ffffff;
   transform: translateX(-50%);
   width: 100%;
   height: 100%;
-  background: radial-gradient(circle at 50% 68%, #09253d 0%, #041322 46%, #01060c 100%);
+  background: radial-gradient(ellipse at 50% 68%, #0d2b48 0%, #06182c 44%, #020812 82%, #01040a 100%);
   z-index: 0;
   pointer-events: none;
+}
+
+// Warm golden crescent moon nestled in the far upper-left corner
+.moon-glow {
+  position: fixed;
+  top: clamp(10px, 2vh, 22px);
+  left: clamp(10px, 1.8vw, 24px);
+  width: clamp(84px, 10vmin, 118px);
+  height: clamp(84px, 10vmin, 118px);
+  z-index: 1;
+  pointer-events: none;
+  animation: moon-breathe 10s ease-in-out infinite alternate;
+}
+
+.moon-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transform: rotate(-12deg);
+}
+
+@keyframes moon-breathe {
+  0% { opacity: 0.88; transform: scale(1); }
+  100% { opacity: 1; transform: scale(1.025); }
+}
+
+// Delicate twinkling starlight across the night sky (opacity-only, ultra lightweight)
+.stars-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.star-dot {
+  position: absolute;
+  border-radius: 50%;
+  background-color: #f0f9ff;
+  box-shadow: 0 0 6px rgba(186, 230, 253, 0.8);
+  animation: star-twinkle var(--twinkle-dur, 4s) var(--twinkle-delay, 0s) ease-in-out infinite;
+}
+
+@keyframes star-twinkle {
+  0%, 100% { opacity: 0.18; transform: scale(0.85); }
+  50% { opacity: 0.95; transform: scale(1.15); }
 }
 
 // Transparent background so the glowing .night atmosphere shines through cleanly
@@ -78,33 +124,34 @@ $firefly-white: #ffffff;
   z-index: 10;
 }
 
-// Hardware-Accelerated Flower Hierarchy — Original Fluid Organic Sway
+// Hardware-Accelerated Flower Hierarchy — Slow, Graceful, Romantic Sway
 .flower {
   position: absolute;
   bottom: 10vmin;
   left: 0;
   transform-origin: bottom center;
   z-index: 10;
-  --fl-speed: 0.8s;
+  --fl-speed: 1.45s;
   will-change: transform;
 
   // Flower 1 — Tall Center Majestic Hero
   &--1 {
     z-index: 14;
+    --stem-h: 66vmin;
+    --grow-delay: 0.2s;
     transform: translateX(-50%);
-    animation: moving-flower-1 4.4s ease-in-out infinite;
+    animation: moving-flower-1 5.8s ease-in-out infinite;
 
     .flower__line {
-      height: 66vmin;
-      animation-delay: 0.25s;
+      height: var(--stem-h);
 
       &__leaf {
-        &--1 { top: 26%; animation: blooming-leaf-right var(--fl-speed) 1.5s backwards; }
-        &--2 { top: 48%; animation: blooming-leaf-right var(--fl-speed) 1.3s backwards; }
-        &--3 { top: 22%; animation: blooming-leaf-left var(--fl-speed) 1.15s backwards; }
-        &--4 { top: 44%; animation: blooming-leaf-left var(--fl-speed) 1.0s backwards; }
-        &--5 { top: 68%; animation: blooming-leaf-right var(--fl-speed) 1.7s backwards; }
-        &--6 { top: 64%; animation: blooming-leaf-left var(--fl-speed) 1.85s backwards; }
+        &--1 { top: 26%; animation: blooming-leaf-right var(--fl-speed) 2.2s backwards; }
+        &--2 { top: 48%; animation: blooming-leaf-right var(--fl-speed) 1.75s backwards; }
+        &--3 { top: 22%; animation: blooming-leaf-left var(--fl-speed) 1.5s backwards; }
+        &--4 { top: 44%; animation: blooming-leaf-left var(--fl-speed) 1.25s backwards; }
+        &--5 { top: 68%; animation: blooming-leaf-right var(--fl-speed) 2.55s backwards; }
+        &--6 { top: 64%; animation: blooming-leaf-left var(--fl-speed) 2.75s backwards; }
       }
     }
   }
@@ -113,18 +160,19 @@ $firefly-white: #ffffff;
   &--2 {
     left: 2vmin;
     z-index: 12;
+    --stem-h: 57vmin;
+    --grow-delay: 0.55s;
     transform: translateX(-50%) rotate(19deg);
-    animation: moving-flower-2 4.6s ease-in-out infinite;
+    animation: moving-flower-2 6.2s ease-in-out infinite;
 
     .flower__line {
-      height: 57vmin;
-      animation-delay: 0.45s;
+      height: var(--stem-h);
 
       &__leaf {
-        &--1 { top: 28%; animation: blooming-leaf-right var(--fl-speed) 1.8s backwards; }
-        &--2 { top: 52%; animation: blooming-leaf-right var(--fl-speed) 1.6s backwards; }
-        &--3 { top: 24%; animation: blooming-leaf-left var(--fl-speed) 1.4s backwards; }
-        &--4 { top: 46%; animation: blooming-leaf-left var(--fl-speed) 1.25s backwards; }
+        &--1 { top: 28%; animation: blooming-leaf-right var(--fl-speed) 2.55s backwards; }
+        &--2 { top: 52%; animation: blooming-leaf-right var(--fl-speed) 2.1s backwards; }
+        &--3 { top: 24%; animation: blooming-leaf-left var(--fl-speed) 1.85s backwards; }
+        &--4 { top: 46%; animation: blooming-leaf-left var(--fl-speed) 1.6s backwards; }
       }
     }
   }
@@ -133,18 +181,19 @@ $firefly-white: #ffffff;
   &--3 {
     left: -2vmin;
     z-index: 12;
+    --stem-h: 55vmin;
+    --grow-delay: 0.9s;
     transform: translateX(-50%) rotate(-19deg);
-    animation: moving-flower-3 4.8s ease-in-out infinite;
+    animation: moving-flower-3 6.5s ease-in-out infinite;
 
     .flower__line {
-      height: 55vmin;
-      animation-delay: 0.65s;
+      height: var(--stem-h);
 
       &__leaf {
-        &--1 { top: 28%; animation: blooming-leaf-right var(--fl-speed) 2.0s backwards; }
-        &--2 { top: 50%; animation: blooming-leaf-right var(--fl-speed) 1.8s backwards; }
-        &--3 { top: 22%; animation: blooming-leaf-left var(--fl-speed) 1.6s backwards; }
-        &--4 { top: 46%; animation: blooming-leaf-left var(--fl-speed) 1.45s backwards; }
+        &--1 { top: 28%; animation: blooming-leaf-right var(--fl-speed) 2.85s backwards; }
+        &--2 { top: 50%; animation: blooming-leaf-right var(--fl-speed) 2.45s backwards; }
+        &--3 { top: 22%; animation: blooming-leaf-left var(--fl-speed) 2.15s backwards; }
+        &--4 { top: 46%; animation: blooming-leaf-left var(--fl-speed) 1.9s backwards; }
       }
     }
   }
@@ -153,18 +202,19 @@ $firefly-white: #ffffff;
   &--4 {
     left: 8vmin;
     z-index: 9;
+    --stem-h: 53vmin;
+    --grow-delay: 1.2s;
     transform: translateX(-50%) rotate(32deg) scale(0.88);
-    animation: moving-flower-4 5.2s ease-in-out infinite;
+    animation: moving-flower-4 6.9s ease-in-out infinite;
 
     .flower__line {
-      height: 53vmin;
-      animation-delay: 0.85s;
+      height: var(--stem-h);
 
       &__leaf {
-        &--1 { top: 30%; animation: blooming-leaf-right var(--fl-speed) 2.2s backwards; }
-        &--2 { top: 54%; animation: blooming-leaf-right var(--fl-speed) 2.0s backwards; }
-        &--3 { top: 26%; animation: blooming-leaf-left var(--fl-speed) 1.8s backwards; }
-        &--4 { top: 48%; animation: blooming-leaf-left var(--fl-speed) 1.7s backwards; }
+        &--1 { top: 30%; animation: blooming-leaf-right var(--fl-speed) 3.1s backwards; }
+        &--2 { top: 54%; animation: blooming-leaf-right var(--fl-speed) 2.7s backwards; }
+        &--3 { top: 26%; animation: blooming-leaf-left var(--fl-speed) 2.4s backwards; }
+        &--4 { top: 48%; animation: blooming-leaf-left var(--fl-speed) 2.15s backwards; }
       }
     }
   }
@@ -173,18 +223,19 @@ $firefly-white: #ffffff;
   &--5 {
     left: -8vmin;
     z-index: 9;
+    --stem-h: 51vmin;
+    --grow-delay: 1.48s;
     transform: translateX(-50%) rotate(-32deg) scale(0.86);
-    animation: moving-flower-5 5.4s ease-in-out infinite;
+    animation: moving-flower-5 7.2s ease-in-out infinite;
 
     .flower__line {
-      height: 51vmin;
-      animation-delay: 1.0s;
+      height: var(--stem-h);
 
       &__leaf {
-        &--1 { top: 30%; animation: blooming-leaf-right var(--fl-speed) 2.3s backwards; }
-        &--2 { top: 52%; animation: blooming-leaf-right var(--fl-speed) 2.1s backwards; }
-        &--3 { top: 24%; animation: blooming-leaf-left var(--fl-speed) 1.9s backwards; }
-        &--4 { top: 48%; animation: blooming-leaf-left var(--fl-speed) 1.8s backwards; }
+        &--1 { top: 30%; animation: blooming-leaf-right var(--fl-speed) 3.3s backwards; }
+        &--2 { top: 52%; animation: blooming-leaf-right var(--fl-speed) 2.95s backwards; }
+        &--3 { top: 24%; animation: blooming-leaf-left var(--fl-speed) 2.65s backwards; }
+        &--4 { top: 48%; animation: blooming-leaf-left var(--fl-speed) 2.4s backwards; }
       }
     }
   }
@@ -194,17 +245,18 @@ $firefly-white: #ffffff;
     left: 5vmin;
     bottom: 8vmin;
     z-index: 15;
+    --stem-h: 44vmin;
+    --grow-delay: 1.75s;
     transform: translateX(-50%) rotate(11deg) scale(0.78);
-    animation: moving-flower-6 4.1s ease-in-out infinite;
+    animation: moving-flower-6 5.6s ease-in-out infinite;
 
     .flower__line {
-      height: 44vmin;
-      animation-delay: 1.15s;
+      height: var(--stem-h);
 
       &__leaf {
-        &--1 { top: 36%; animation: blooming-leaf-right var(--fl-speed) 2.4s backwards; }
-        &--3 { top: 32%; animation: blooming-leaf-left var(--fl-speed) 2.2s backwards; }
-        &--4 { top: 58%; animation: blooming-leaf-left var(--fl-speed) 2.0s backwards; }
+        &--1 { top: 36%; animation: blooming-leaf-right var(--fl-speed) 3.5s backwards; }
+        &--3 { top: 32%; animation: blooming-leaf-left var(--fl-speed) 3.1s backwards; }
+        &--4 { top: 58%; animation: blooming-leaf-left var(--fl-speed) 2.8s backwards; }
       }
     }
   }
@@ -214,22 +266,23 @@ $firefly-white: #ffffff;
     left: -5vmin;
     bottom: 8vmin;
     z-index: 15;
+    --stem-h: 42vmin;
+    --grow-delay: 2.0s;
     transform: translateX(-50%) rotate(-11deg) scale(0.78);
-    animation: moving-flower-7 4.3s ease-in-out infinite;
+    animation: moving-flower-7 5.9s ease-in-out infinite;
 
     .flower__line {
-      height: 42vmin;
-      animation-delay: 1.3s;
+      height: var(--stem-h);
 
       &__leaf {
-        &--1 { top: 38%; animation: blooming-leaf-right var(--fl-speed) 2.5s backwards; }
-        &--3 { top: 34%; animation: blooming-leaf-left var(--fl-speed) 2.3s backwards; }
-        &--4 { top: 60%; animation: blooming-leaf-left var(--fl-speed) 2.1s backwards; }
+        &--1 { top: 38%; animation: blooming-leaf-right var(--fl-speed) 3.7s backwards; }
+        &--3 { top: 34%; animation: blooming-leaf-left var(--fl-speed) 3.3s backwards; }
+        &--4 { top: 60%; animation: blooming-leaf-left var(--fl-speed) 3.0s backwards; }
       }
     }
   }
 
-  // Bloom Head anchored precisely at the tip of .flower__line
+  // Bloom Head glides lazily on the GPU up the exact growing tip of its stem
   &__leafs {
     position: absolute;
     top: 0;
@@ -237,20 +290,12 @@ $firefly-white: #ffffff;
     width: 0;
     height: 0;
     transform-origin: center center;
-    animation: blooming-flower 1.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    animation: bloom-ride 3.35s var(--grow-delay, 0s) cubic-bezier(0.22, 0.85, 0.3, 1) backwards;
     will-change: transform, opacity;
     z-index: 6;
-
-    &--1 { animation-delay: 0.9s; }
-    &--2 { animation-delay: 1.15s; }
-    &--3 { animation-delay: 1.35s; }
-    &--4 { animation-delay: 1.55s; }
-    &--5 { animation-delay: 1.75s; }
-    &--6 { animation-delay: 1.95s; }
-    &--7 { animation-delay: 2.1s; }
   }
 
-  // Crisp, organic bezier SVG bloom head positioned seamlessly over the top tip of the stem
+  // Crisp, organic bezier SVG bloom head (aura is baked directly in SVG radialGradient)
   &__bloom-svg {
     position: absolute;
     left: 0;
@@ -260,21 +305,26 @@ $firefly-white: #ffffff;
     transform: translateX(-50%);
     overflow: visible;
     pointer-events: none;
-    filter: drop-shadow(0 0 12px rgba(125, 211, 252, 0.42));
   }
 
-  // Realistic Green Botanical Stems (Original look)
+  // Realistic Green Botanical Stems — slow compositor-only scaleY growth
   &__line {
     position: relative;
-    height: 55vmin;
+    height: var(--stem-h, 55vmin);
     width: 1.5vmin;
-    border-radius: 0.8vmin;
-    background-image:
-      linear-gradient(to left, rgba(0, 0, 0, 0.35), transparent, rgba(255, 255, 255, 0.25)),
-      linear-gradient(to top, transparent 8%, $stem-base, $stem-mid, $stem-green, $stem-vibrant);
-    box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.5), 0 0 6px rgba(34, 145, 96, 0.28);
-    animation: grow-flower-tree 2.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-    will-change: height;
+
+    &__stem {
+      position: absolute;
+      inset: 0;
+      border-radius: 0.8vmin;
+      background-image:
+        linear-gradient(to left, rgba(0, 0, 0, 0.35), transparent, rgba(255, 255, 255, 0.25)),
+        linear-gradient(to top, transparent 8%, $stem-base, $stem-mid, $stem-green, $stem-vibrant);
+      box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.45), 0 0 6px rgba(34, 145, 96, 0.25);
+      transform-origin: bottom center;
+      animation: grow-flower-stem 3.35s var(--grow-delay, 0s) cubic-bezier(0.22, 0.85, 0.3, 1) backwards;
+      will-change: transform;
+    }
 
     // Realistic Green Stem Leaves (Original organic curved shape)
     &__leaf {
@@ -289,7 +339,6 @@ $firefly-white: #ffffff;
       border-bottom-left-radius: var(--h);
       background-image: linear-gradient(to top, rgba(13, 56, 38, 0.72), $leaf-fresh, $leaf-light);
       box-shadow: 0 0 6px rgba(34, 145, 96, 0.22);
-      will-change: transform;
 
       &--1 { transform: rotate(68deg); }
       &--2 { top: 48%; transform: rotate(68deg); }
@@ -670,8 +719,7 @@ $firefly-white: #ffffff;
 }
 
 .grow-ans {
-  animation: grow-ans 1.8s var(--d) backwards;
-  will-change: transform, opacity;
+  animation: grow-ans 2.1s calc(var(--d) * 0.82) backwards;
 }
 
 @keyframes grow-ans {
@@ -729,14 +777,20 @@ $firefly-white: #ffffff;
   0% { transform-origin: right; transform: rotate(-68deg) scale(0); }
 }
 
-@keyframes grow-flower-tree {
-  0% { height: 0; border-radius: 1vmin; }
+@keyframes grow-flower-stem {
+  0% { transform: scaleY(0); }
+  100% { transform: scaleY(1); }
 }
 
-@keyframes blooming-flower {
-  0% { opacity: 0; transform: scale(0.08); }
-  70% { opacity: 1; transform: scale(1.04); }
-  100% { opacity: 1; transform: scale(1); }
+@keyframes bloom-ride {
+  0% {
+    opacity: 0;
+    transform: translateY(var(--stem-h, 55vmin)) scale(0.16);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 @keyframes moving-grass {
@@ -750,7 +804,7 @@ $firefly-white: #ffffff;
 }
 
 .growing-grass {
-  animation: growing-grass-ans 1.2s 1.6s backwards;
+  animation: growing-grass-ans 1.8s 1.6s backwards;
 }
 
 @keyframes growing-grass-ans {
@@ -825,13 +879,13 @@ $firefly-white: #ffffff;
   z-index: 28;
   opacity: 0;
   transition:
-    opacity 1.8s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 1.8s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 2.4s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 2.4s cubic-bezier(0.16, 1, 0.3, 1);
 
   &.show {
     opacity: 1;
     transform: translateX(-50%) translateY(0);
-    animation: dedication-breathe 5.5s 1.8s ease-in-out infinite alternate;
+    animation: dedication-breathe 6.5s 2.4s ease-in-out infinite alternate;
   }
 }
 

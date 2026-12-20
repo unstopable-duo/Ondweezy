@@ -171,17 +171,17 @@ export const HeartCanvas: React.FC<HeartCanvasProps> = ({
       id: nextIdRef.current++,
       x: startX + (Math.random() - 0.5) * 32,
       y: startY,
-      vx: (Math.random() - 0.5) * 0.35,
-      vy: customVy || -(0.6 + Math.random() * 0.5),
+      vx: (Math.random() - 0.5) * 0.28,
+      vy: customVy || -(0.42 + Math.random() * 0.36),
       size: baseSize,
       scale: 0.1,
       baseScale: 1,
       opacity: 0,
       maxOpacity: 0.88 + Math.random() * 0.12,
       rotation: (Math.random() - 0.5) * 0.3,
-      rotSpeed: (Math.random() - 0.5) * 0.008,
+      rotSpeed: (Math.random() - 0.5) * 0.006,
       swayAmplitude: 10 + Math.random() * 12,
-      swayFrequency: 0.015 + Math.random() * 0.01,
+      swayFrequency: 0.011 + Math.random() * 0.008,
       swayOffset: Math.random() * Math.PI * 2,
       color: selectedColor,
       glowColor: selectedColor,
@@ -302,15 +302,19 @@ export const HeartCanvas: React.FC<HeartCanvasProps> = ({
     window.addEventListener('resize', resize);
 
     const render = () => {
+      if (document.hidden) {
+        animId = requestAnimationFrame(render);
+        return;
+      }
       frameCountRef.current++;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // Performance: During initial blooming (~first 4 seconds), throttle heart spawning
-      const isInitialBlooming = frameCountRef.current < 220;
+      // Performance: During initial blooming (~first 2.2 seconds), gently throttle heart spawning
+      const isInitialBlooming = frameCountRef.current < 130;
 
       // 1. Periodically spawn organic rising 2D hearts (gentle ambient rate)
-      const spawnInterval = isInitialBlooming ? 55 : Math.max(16, Math.round(28 / spawnRateMultiplier));
-      if (frameCountRef.current % spawnInterval === 0 && heartsRef.current.length < 32) {
+      const spawnInterval = isInitialBlooming ? 64 : Math.max(16, Math.round(28 / spawnRateMultiplier));
+      if (frameCountRef.current % spawnInterval === 0 && heartsRef.current.length < 30) {
         const flowerZoneX = canvas.width * 0.5 + (Math.random() - 0.5) * (canvas.width * 0.5);
         const flowerZoneY = canvas.height * 0.76 + (Math.random() - 0.5) * (canvas.height * 0.1);
         spawnHeart(flowerZoneX, flowerZoneY);

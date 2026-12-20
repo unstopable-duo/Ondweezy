@@ -1,45 +1,105 @@
 /**
  * ============================================================================
- * Ethereal Ambient Soundtrack & Velvet Sound Engine (Web Audio API)
- * ============================================================================
- * Dedicated to: Neo Naledi Mogoboya
- * Made by: Roland Penn
- *
- * Notice: This sound engine and procedural ambient score was composed and
- * engineered by Roland Penn for Neo Naledi Mogoboya.
- * Any use without acknowledgements of the creator (Roland Penn) is strictly illegal.
+ * Romantic Twilight Felt-Piano, Harp & Velvet Strings Sound Engine (Web Audio)
+ * Dedicated to: Onndwela
+ * With love from: Alister
  * ============================================================================
  */
 
 type MuteListener = (isMuted: boolean) => void;
+
+interface ChordStep {
+  bass: number;
+  pad: number[];
+  arp: number[];
+  melody: Array<{ freq: number; beat: number; dur: number; vel: number }>;
+}
 
 class SoundEngine {
   private ctx: AudioContext | null = null;
   public isMuted: boolean = false;
   private isAmbientRunning: boolean = false;
   private masterGain: GainNode | null = null;
-  private ambientGain: GainNode | null = null;
+  private dryGain: GainNode | null = null;
+  private wetGain: GainNode | null = null;
+  private reverbNode: ConvolverNode | null = null;
   private sfxGain: GainNode | null = null;
   private listeners: Set<MuteListener> = new Set();
   private chordTimer: number | null = null;
-  private melodyTimer: number | null = null;
+  private stepTimers: number[] = [];
   private chordIndex: number = 0;
+  private activeChordNotes: number[] = [349.23, 440.0, 523.25, 659.25];
+  private burstNoteIdx: number = 0;
 
-  // Ultra-smooth, warm, velvety romantic chords (Fmaj9 -> Dm9 -> Bbmaj7 -> Csus2)
-  private readonly chords: { root: number; notes: number[] }[] = [
-    { root: 87.31, notes: [174.61, 220.00, 261.63, 329.63] }, // F2 root, F3, A3, C4, E4 (Fmaj9)
-    { root: 73.42, notes: [146.83, 174.61, 220.00, 261.63] }, // D2 root, D3, F3, A3, C4 (Dm7)
-    { root: 58.27, notes: [116.54, 146.83, 174.61, 220.00] }, // Bb1 root, Bb2, D3, F3, A3 (Bbmaj7)
-    { root: 65.41, notes: [130.81, 164.81, 196.00, 293.66] }, // C2 root, C3, E3, G3, D4 (Cadd9)
-  ];
-
-  // Gentle music box melody notes
-  private readonly melodyNotes: number[] = [
-    349.23, // F4
-    440.00, // A4
-    523.25, // C5
-    587.33, // D5
-    659.25, // E5
+  // Timeless, yearning romantic chord progression with composed felt-piano melody
+  // (Fmaj9 -> Em7/Am7 feel -> Dm9 -> Bbmaj9 -> C9sus4 -> Fmaj9 -> Gm9 -> C13)
+  private readonly progression: ChordStep[] = [
+    {
+      // Fmaj9
+      bass: 87.31, // F2
+      pad: [174.61, 220.0, 261.63, 329.63, 392.0],
+      arp: [261.63, 329.63, 392.0, 440.0, 523.25],
+      melody: [
+        { freq: 523.25, beat: 0.4, dur: 2.6, vel: 0.085 }, // C5
+        { freq: 659.25, beat: 2.2, dur: 2.4, vel: 0.09 },  // E5
+        { freq: 587.33, beat: 4.1, dur: 2.6, vel: 0.075 }, // D5
+      ],
+    },
+    {
+      // Am7 (softly nostalgic)
+      bass: 110.0, // A2
+      pad: [164.81, 196.0, 246.94, 261.63, 329.63],
+      arp: [246.94, 261.63, 329.63, 392.0, 493.88],
+      melody: [
+        { freq: 523.25, beat: 0.6, dur: 2.8, vel: 0.08 },  // C5
+        { freq: 440.0, beat: 2.8, dur: 2.6, vel: 0.072 },  // A4
+        { freq: 392.0, beat: 4.8, dur: 2.4, vel: 0.068 },  // G4
+      ],
+    },
+    {
+      // Dm9
+      bass: 73.42, // D2
+      pad: [146.83, 220.0, 261.63, 329.63, 349.23],
+      arp: [220.0, 261.63, 329.63, 349.23, 440.0],
+      melody: [
+        { freq: 440.0, beat: 0.5, dur: 2.5, vel: 0.085 },  // A4
+        { freq: 523.25, beat: 2.3, dur: 2.2, vel: 0.082 }, // C5
+        { freq: 659.25, beat: 4.0, dur: 3.0, vel: 0.088 }, // E5
+      ],
+    },
+    {
+      // Bbmaj9 (warm glowing lift)
+      bass: 58.27, // Bb1
+      pad: [116.54, 174.61, 220.0, 261.63, 293.66],
+      arp: [233.08, 293.66, 349.23, 440.0, 523.25],
+      melody: [
+        { freq: 587.33, beat: 0.5, dur: 2.8, vel: 0.085 }, // D5
+        { freq: 523.25, beat: 2.7, dur: 2.2, vel: 0.075 }, // C5
+        { freq: 440.0, beat: 4.5, dur: 2.8, vel: 0.08 },   // A4
+      ],
+    },
+    {
+      // Gm9 (tender anticipation)
+      bass: 98.0, // G2
+      pad: [196.0, 233.08, 293.66, 349.23, 440.0],
+      arp: [233.08, 293.66, 349.23, 440.0, 587.33],
+      melody: [
+        { freq: 466.16, beat: 0.5, dur: 2.6, vel: 0.078 }, // Bb4
+        { freq: 523.25, beat: 2.5, dur: 2.2, vel: 0.08 },  // C5
+        { freq: 587.33, beat: 4.3, dur: 2.8, vel: 0.085 }, // D5
+      ],
+    },
+    {
+      // C9sus4 -> resolve softly back toward Fmaj9
+      bass: 65.41, // C2
+      pad: [130.81, 174.61, 233.08, 293.66, 392.0],
+      arp: [233.08, 261.63, 293.66, 349.23, 440.0],
+      melody: [
+        { freq: 659.25, beat: 0.6, dur: 2.8, vel: 0.086 }, // E5
+        { freq: 523.25, beat: 2.8, dur: 2.4, vel: 0.078 }, // C5
+        { freq: 440.0, beat: 4.8, dur: 2.8, vel: 0.072 },  // A4
+      ],
+    },
   ];
 
   constructor() {
@@ -56,50 +116,99 @@ class SoundEngine {
     this.listeners.forEach((l) => l(this.isMuted));
   }
 
+  /**
+   * Generates a lush, warm stereo hall impulse response for dreamy convolution reverb
+   */
+  private createVelvetReverb(ctx: AudioContext): ConvolverNode {
+    const duration = 3.2;
+    const rate = ctx.sampleRate;
+    const length = Math.floor(rate * duration);
+    const impulse = ctx.createBuffer(2, length, rate);
+
+    for (let ch = 0; ch < 2; ch++) {
+      const data = impulse.getChannelData(ch);
+      for (let i = 0; i < length; i++) {
+        const t = i / length;
+        // Soft exponential tail with gentle initial swell for silky velvet ambience
+        const env = Math.pow(1 - t, 2.75) * (0.65 + 0.35 * Math.min(1, t * 18));
+        // Filtered soft noise
+        data[i] = (Math.random() * 2 - 1) * env * 0.42;
+      }
+    }
+
+    const convolver = ctx.createConvolver();
+    convolver.buffer = impulse;
+    return convolver;
+  }
+
   public init(): AudioContext | null {
     if (!this.ctx && typeof window !== 'undefined') {
-      const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      const AudioCtx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
       if (AudioCtx) {
-        this.ctx = new AudioCtx();
+        const ctx = new AudioCtx();
+        this.ctx = ctx;
 
-        // Master Gain
-        this.masterGain = this.ctx.createGain();
-        this.masterGain.gain.setValueAtTime(this.isMuted ? 0 : 1, this.ctx.currentTime);
-        this.masterGain.connect(this.ctx.destination);
+        // Master channel
+        const master = ctx.createGain();
+        master.gain.setValueAtTime(this.isMuted ? 0 : 0.92, ctx.currentTime);
+        master.connect(ctx.destination);
+        this.masterGain = master;
 
-        // Ambient Channel (Warm, clearly audible romantic background pad)
-        this.ambientGain = this.ctx.createGain();
-        this.ambientGain.gain.setValueAtTime(0.28, this.ctx.currentTime);
-        this.ambientGain.connect(this.masterGain);
+        // Gentle master warmth shelf (removes any brittle highs)
+        const warmth = ctx.createBiquadFilter();
+        warmth.type = 'lowpass';
+        warmth.frequency.setValueAtTime(3400, ctx.currentTime);
+        warmth.Q.setValueAtTime(0.5, ctx.currentTime);
+        warmth.connect(master);
 
-        // Sound Effects Channel
-        this.sfxGain = this.ctx.createGain();
-        this.sfxGain.gain.setValueAtTime(0.25, this.ctx.currentTime);
-        this.sfxGain.connect(this.masterGain);
+        // Dry path
+        const dry = ctx.createGain();
+        dry.gain.setValueAtTime(0.58, ctx.currentTime);
+        dry.connect(warmth);
+        this.dryGain = dry;
+
+        // Wet velvet hall reverb path
+        const wet = ctx.createGain();
+        wet.gain.setValueAtTime(0.62, ctx.currentTime);
+        const reverb = this.createVelvetReverb(ctx);
+        const reverbTone = ctx.createBiquadFilter();
+        reverbTone.type = 'lowpass';
+        reverbTone.frequency.setValueAtTime(1900, ctx.currentTime);
+        reverb.connect(reverbTone);
+        reverbTone.connect(wet);
+        wet.connect(warmth);
+        this.wetGain = wet;
+        this.reverbNode = reverb;
+
+        // Sound Effects bus feeding both dry and reverb for shimmering touch chimes
+        const sfx = ctx.createGain();
+        sfx.gain.setValueAtTime(0.45, ctx.currentTime);
+        sfx.connect(dry);
+        sfx.connect(reverb);
+        this.sfxGain = sfx;
       }
     }
     return this.ctx;
   }
 
-  /**
-   * Resumes the AudioContext on any user interaction
-   */
   public resume() {
     const ctx = this.init();
     if (ctx && ctx.state === 'suspended') {
-      ctx.resume().then(() => {
-        if (!this.isAmbientRunning) {
-          this.startAmbient();
-        }
-      }).catch(() => {});
+      ctx
+        .resume()
+        .then(() => {
+          if (!this.isAmbientRunning) {
+            this.startAmbient();
+          }
+        })
+        .catch(() => {});
     } else if (!this.isAmbientRunning) {
       this.startAmbient();
     }
   }
 
-  /**
-   * Starts the peaceful, warm, continuous ambient sound
-   */
   public startAmbient() {
     const ctx = this.init();
     if (!ctx) return;
@@ -111,129 +220,156 @@ class SoundEngine {
     if (this.isAmbientRunning) return;
     this.isAmbientRunning = true;
 
-    if (this.ambientGain) {
+    if (this.masterGain && !this.isMuted) {
       const now = ctx.currentTime;
-      this.ambientGain.gain.cancelScheduledValues(now);
-      this.ambientGain.gain.setValueAtTime(0.001, now);
-      this.ambientGain.gain.linearRampToValueAtTime(0.28, now + 1.8);
+      this.masterGain.gain.cancelScheduledValues(now);
+      this.masterGain.gain.setValueAtTime(0.001, now);
+      this.masterGain.gain.linearRampToValueAtTime(0.92, now + 2.4);
     }
 
     this.playNextChord();
-    this.scheduleGentleMelody();
+  }
+
+  private clearStepTimers() {
+    this.stepTimers.forEach((t) => clearTimeout(t));
+    this.stepTimers = [];
   }
 
   /**
-   * Seamlessly glides between warm, filtered sine chords every 7 seconds
+   * Warm detuned string pad swell
    */
-  private playNextChord() {
-    if (!this.ctx || !this.isAmbientRunning) return;
+  private playPadChord(step: ChordStep, now: number) {
+    if (!this.ctx || !this.dryGain || !this.reverbNode) return;
+    const ctx = this.ctx;
 
-    const now = this.ctx.currentTime;
-    const chord = this.chords[this.chordIndex];
-    this.chordIndex = (this.chordIndex + 1) % this.chords.length;
+    const voiceGain = ctx.createGain();
+    voiceGain.gain.setValueAtTime(0.0001, now);
+    voiceGain.gain.linearRampToValueAtTime(0.18, now + 2.8);
+    voiceGain.gain.setValueAtTime(0.17, now + 5.6);
+    voiceGain.gain.exponentialRampToValueAtTime(0.0001, now + 10.6);
 
-    const voiceGain = this.ctx.createGain();
-    // Smooth 2.2s attack, 3.8s sustain, 3.5s release
-    voiceGain.gain.setValueAtTime(0.001, now);
-    voiceGain.gain.linearRampToValueAtTime(0.25, now + 2.2);
-    voiceGain.gain.setValueAtTime(0.25, now + 5.5);
-    voiceGain.gain.linearRampToValueAtTime(0.0001, now + 9.5);
-
-    // Warm Low-pass filter (750Hz) removes all harsh buzz while keeping the rich warmth
-    const filter = this.ctx.createBiquadFilter();
+    const filter = ctx.createBiquadFilter();
     filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(680, now);
-    filter.frequency.linearRampToValueAtTime(820, now + 3.0);
-    filter.frequency.linearRampToValueAtTime(650, now + 8.5);
-    filter.Q.setValueAtTime(0.7, now);
+    filter.frequency.setValueAtTime(480, now);
+    filter.frequency.linearRampToValueAtTime(920, now + 3.6);
+    filter.frequency.linearRampToValueAtTime(520, now + 9.4);
+    filter.Q.setValueAtTime(0.75, now);
 
     voiceGain.connect(filter);
-    if (this.ambientGain) {
-      filter.connect(this.ambientGain);
-    }
+    filter.connect(this.dryGain);
+    filter.connect(this.reverbNode);
 
-    // Gentle sub-bass foundation
-    const subOsc = this.ctx.createOscillator();
-    subOsc.type = 'sine';
-    subOsc.frequency.setValueAtTime(chord.root, now);
+    // Deep velvety cello bass
+    const bassOsc = ctx.createOscillator();
+    bassOsc.type = 'sine';
+    bassOsc.frequency.setValueAtTime(step.bass, now);
+    const bassGain = ctx.createGain();
+    bassGain.gain.setValueAtTime(0.24, now);
+    bassOsc.connect(bassGain);
+    bassGain.connect(voiceGain);
+    bassOsc.start(now);
+    bassOsc.stop(now + 10.8);
 
-    const subGain = this.ctx.createGain();
-    subGain.gain.setValueAtTime(0.12, now);
-    subOsc.connect(subGain);
-    subGain.connect(voiceGain);
+    // Warm choral string voices (subtle +/- 3.5 cents detune for lush stereo warmth)
+    step.pad.forEach((freq, idx) => {
+      const detunes = [-4.2, 4.2];
+      detunes.forEach((det) => {
+        const osc = ctx.createOscillator();
+        osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+        osc.detune.setValueAtTime(det, now);
 
-    subOsc.start(now);
-    subOsc.stop(now + 9.8);
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(osc.type === 'triangle' ? 0.032 : 0.055, now);
+        osc.connect(g);
+        g.connect(voiceGain);
 
-    // Chord harmonic voices
-    chord.notes.forEach((freq) => {
-      if (!this.ctx) return;
-      const osc = this.ctx.createOscillator();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, now);
-
-      const noteGain = this.ctx.createGain();
-      noteGain.gain.setValueAtTime(0.08, now);
-
-      osc.connect(noteGain);
-      noteGain.connect(voiceGain);
-
-      osc.start(now);
-      osc.stop(now + 9.8);
+        osc.start(now);
+        osc.stop(now + 10.8);
+      });
     });
-
-    // Schedule next chord in 6.8 seconds for smooth overlapping transition
-    this.chordTimer = window.setTimeout(() => {
-      this.playNextChord();
-    }, 6800);
   }
 
   /**
-   * Schedules a tender, distant music-box note every 4-6 seconds
+   * Soft felt-piano / celesta note with warm harmonic overtone & natural decay
    */
-  private scheduleGentleMelody() {
-    if (!this.isAmbientRunning) return;
+  private playFeltPianoNote(freq: number, startTime: number, duration: number, velocity: number) {
+    if (!this.ctx || !this.dryGain || !this.reverbNode) return;
+    const ctx = this.ctx;
 
-    const delay = 3800 + Math.random() * 2500;
-    this.melodyTimer = window.setTimeout(() => {
-      if (this.isAmbientRunning && !this.isMuted) {
-        const note = this.melodyNotes[Math.floor(Math.random() * this.melodyNotes.length)];
-        this.playMelodyNote(note);
-      }
-      this.scheduleGentleMelody();
-    }, delay);
+    const noteGain = ctx.createGain();
+    noteGain.gain.setValueAtTime(0.0001, startTime);
+    noteGain.gain.linearRampToValueAtTime(velocity, startTime + 0.032);
+    noteGain.gain.exponentialRampToValueAtTime(velocity * 0.42, startTime + duration * 0.35);
+    noteGain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(Math.min(2600, freq * 3.8), startTime);
+    filter.frequency.exponentialRampToValueAtTime(Math.max(420, freq * 1.4), startTime + duration);
+    filter.Q.setValueAtTime(0.6, startTime);
+
+    noteGain.connect(filter);
+    filter.connect(this.dryGain);
+    filter.connect(this.reverbNode);
+
+    // Fundamental pure tone
+    const osc1 = ctx.createOscillator();
+    osc1.type = 'sine';
+    osc1.frequency.setValueAtTime(freq, startTime);
+    osc1.connect(noteGain);
+    osc1.start(startTime);
+    osc1.stop(startTime + duration + 0.1);
+
+    // Gentle soft octave shimmer (like a warm felt piano / music box overtone)
+    const osc2 = ctx.createOscillator();
+    osc2.type = 'triangle';
+    osc2.frequency.setValueAtTime(freq * 2, startTime);
+    const overtoneGain = ctx.createGain();
+    overtoneGain.gain.setValueAtTime(0.14, startTime);
+    osc2.connect(overtoneGain);
+    overtoneGain.connect(noteGain);
+    osc2.start(startTime);
+    osc2.stop(startTime + duration * 0.65);
   }
 
-  private playMelodyNote(freq: number) {
-    if (!this.ctx || this.isMuted) return;
+  private playNextChord() {
+    if (!this.ctx || !this.isAmbientRunning) return;
+    this.clearStepTimers();
 
-    try {
-      const now = this.ctx.currentTime;
-      const osc = this.ctx.createOscillator();
-      const gain = this.ctx.createGain();
-      const filter = this.ctx.createBiquadFilter();
+    const now = this.ctx.currentTime;
+    const step = this.progression[this.chordIndex];
+    this.chordIndex = (this.chordIndex + 1) % this.progression.length;
+    this.activeChordNotes = step.arp;
 
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, now);
+    // 1. Lush velvet string-pad harmony
+    this.playPadChord(step, now);
 
-      filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(1100, now);
+    // 2. Delicate rising harp arpeggio gently rippling inside the bar
+    step.arp.forEach((freq, i) => {
+      const delay = 0.25 + i * 0.72;
+      const t = window.setTimeout(() => {
+        if (this.ctx && this.isAmbientRunning && !this.isMuted) {
+          this.playFeltPianoNote(freq, this.ctx.currentTime, 3.2, 0.036 + i * 0.004);
+        }
+      }, delay * 1000);
+      this.stepTimers.push(t);
+    });
 
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.linearRampToValueAtTime(0.07, now + 0.06);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.0);
+    // 3. Lyrical romantic felt-piano melody phrase
+    step.melody.forEach((note) => {
+      const t = window.setTimeout(() => {
+        if (this.ctx && this.isAmbientRunning && !this.isMuted) {
+          this.playFeltPianoNote(note.freq, this.ctx.currentTime, note.dur, note.vel);
+        }
+      }, note.beat * 1000);
+      this.stepTimers.push(t);
+    });
 
-      osc.connect(filter);
-      filter.connect(gain);
-      if (this.ambientGain) {
-        gain.connect(this.ambientGain);
-      }
-
-      osc.start(now);
-      osc.stop(now + 2.1);
-    } catch {
-      // Audio context may not be active
-    }
+    // 7.4s lush breathing chord cycle
+    this.chordTimer = window.setTimeout(() => {
+      this.playNextChord();
+    }, 7400);
   }
 
   public toggleMute(): boolean {
@@ -244,9 +380,9 @@ class SoundEngine {
       const now = this.ctx.currentTime;
       this.masterGain.gain.cancelScheduledValues(now);
       if (this.isMuted) {
-        this.masterGain.gain.linearRampToValueAtTime(0, now + 0.15);
+        this.masterGain.gain.linearRampToValueAtTime(0, now + 0.35);
       } else {
-        this.masterGain.gain.linearRampToValueAtTime(1, now + 0.2);
+        this.masterGain.gain.linearRampToValueAtTime(0.92, now + 0.55);
         if (!this.isAmbientRunning) {
           this.startAmbient();
         }
@@ -257,35 +393,36 @@ class SoundEngine {
     return this.isMuted;
   }
 
-  // Soft, velvety chime for delicate touch feedback
-  public playChime(freq: number = 523.25, volume: number = 0.06) {
+  // Soft shimmering harp chime harmonized with the currently playing chord
+  public playChime(freq?: number, volume: number = 0.055) {
     if (this.isMuted) return;
     this.resume();
     if (!this.ctx || !this.sfxGain) return;
 
     try {
       const now = this.ctx.currentTime;
-      const osc = this.ctx.createOscillator();
+      const noteFreq =
+        freq ?? this.activeChordNotes[this.burstNoteIdx++ % this.activeChordNotes.length];
+
       const gain = this.ctx.createGain();
-      const filter = this.ctx.createBiquadFilter();
-
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, now);
-
-      filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(900, now);
-      filter.Q.setValueAtTime(0.6, now);
-
       gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.linearRampToValueAtTime(volume, now + 0.05);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.2);
+      gain.gain.linearRampToValueAtTime(volume, now + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.9);
 
-      osc.connect(filter);
-      filter.connect(gain);
-      gain.connect(this.sfxGain);
+      const filter = this.ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(2200, now);
+      filter.Q.setValueAtTime(0.5, now);
 
+      gain.connect(filter);
+      filter.connect(this.sfxGain);
+
+      const osc = this.ctx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(noteFreq * 2, now);
+      osc.connect(gain);
       osc.start(now);
-      osc.stop(now + 1.3);
+      osc.stop(now + 2.0);
     } catch {
       // Audio context may be restricted before user gesture
     }
@@ -293,21 +430,32 @@ class SoundEngine {
 
   public playHeartBurst() {
     if (this.isMuted) return;
-    this.playChime(440.00, 0.05); // Warm A4
+    // Play a tender two-note ascending harp interval synced to the current chord
+    const base = this.activeChordNotes[this.burstNoteIdx++ % this.activeChordNotes.length];
+    const upper = this.activeChordNotes[(this.burstNoteIdx + 1) % this.activeChordNotes.length];
+    this.playChime(base, 0.048);
+    window.setTimeout(() => {
+      this.playChime(upper, 0.038);
+    }, 95);
   }
 
   public playBloomChime() {
     if (this.isMuted) return;
-    this.playChime(349.23, 0.06); // Soft F4
+    this.playChime(349.23, 0.05);
   }
 
   public dispose() {
     this.isAmbientRunning = false;
     if (this.chordTimer) clearTimeout(this.chordTimer);
-    if (this.melodyTimer) clearTimeout(this.melodyTimer);
+    this.clearStepTimers();
     if (this.ctx) {
       this.ctx.close().catch(() => {});
     }
+    this.wetGain = null;
+    this.reverbNode = null;
+    this.dryGain = null;
+    this.masterGain = null;
+    this.sfxGain = null;
   }
 }
 

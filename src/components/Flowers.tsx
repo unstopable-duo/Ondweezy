@@ -279,6 +279,7 @@ export const Flowers: React.FC<FlowersProps> = ({ isLoaded }) => {
       {FLOWERS.map((fl) => (
         <div key={fl.id} className={`flower flower--${fl.id}`}>
           <div className="flower__line">
+            <div className="flower__line__stem"></div>
             <div className={`flower__leafs flower__leafs--${fl.id}`}>
               <TulipBloomSvg idSuffix={fl.id} variant={fl.variant} tint={fl.tint} />
               <div className="flower__light flower__light--1"></div>
